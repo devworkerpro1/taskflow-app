@@ -1,6 +1,7 @@
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 const taskList = document.getElementById("task-list");
+const taskCount = document.getElementById("task-count");
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -22,10 +23,12 @@ form.addEventListener("submit", (event) => {
 
   deleteButton.addEventListener("click", () => {
     item.remove();
+    taskCount.textContent =  `Total Tasks: ${taskList.children.length}`
   });
 
   item.append(text, deleteButton);
   taskList.appendChild(item);
+  taskCount.textContent = `Total Tasks: ${taskList.children.length}`
 
   input.value = "";
 })
